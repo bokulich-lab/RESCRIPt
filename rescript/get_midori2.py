@@ -31,7 +31,7 @@ VER_ID_DICT = {
                }
 
 
-def _assemble_midori2_url(version='273',
+def _assemble_midori2_url(version='274',
                           unspecified_species=False,
                           ):
     print('\nBuilding URL ...\n')

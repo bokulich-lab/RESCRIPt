@@ -13,6 +13,7 @@ from qiime2.plugins import rescript
 from rescript.get_data import (_assemble_silva_data_urls,
                                _retrieve_data_from_silva)
 from rescript.plugin_setup import _SILVA_VERSIONS, _SILVA_TARGETS
+from q2_types.feature_data import RNAFASTAFormat, AlignedRNAFASTAFormat
 from urllib.request import urlopen
 from urllib.error import HTTPError
 from unittest.mock import patch
@@ -79,9 +80,16 @@ class TestGetSILVA(TestPluginBase):
             tm2 = qiime2.Artifact.import_data(
                 'FeatureData[SILVATaxidMap]',
                 self.get_data_path('taxmap_test_match_tree.txt'))
+            unaln = qiime2.Artifact.import_data(
+                'FeatureData[RNASequence]', RNAFASTAFormat())
+            aln = qiime2.Artifact.import_data(
+                'FeatureData[AlignedRNASequence]', AlignedRNAFASTAFormat())
+
             fake_dict = {'taxonomy tree': tt,
                          'taxonomy map': tm2,
-                         'taxonomy ranks': tr}
+                         'taxonomy ranks': tr,
+                         'sequences': unaln,
+                         'aligned sequences': aln}
             return fake_dict
         # default
         with patch('rescript.get_data._retrieve_data_from_silva',
