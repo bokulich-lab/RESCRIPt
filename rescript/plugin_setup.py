@@ -737,7 +737,6 @@ plugin.pipelines.register_function(
         'include_organism_name_labels': Bool,
         'rank_propagation': Bool,
         'ranks': List[Str % Choices(ALLOWED_RANKS)],
-        'download_sequences': Bool,
         'seq_format': Str % Choices(['aligned', 'unaligned', 'both', 'none']),
         },
     outputs=[('silva_sequences', FeatureData[RNASequence]),
@@ -753,10 +752,6 @@ plugin.pipelines.register_function(
         'include_organism_name_labels': INCLUDE_ORGNAME_LABELS_DESCRIPTION,
         'rank_propagation': RANK_PROPAGATE_DESCRIPTION,
         'ranks': RANK_DESCRIPTION,
-        'download_sequences': 'DEPRECATED: use \'seq-format\' instead. '
-                              'When set to \'False\', sequence downloads '
-                              'are skipped as if \'seq-format\' were '
-                              '\'none\'.',
         'seq_format': 'Select the format of sequence data to be downlaoded. '
                       'Choose \'both\' to download the aligned and unaliged '
                       'sequenced data. Choose \'none\' if no sequence data '
@@ -1066,7 +1061,7 @@ plugin.methods.register_function(
     inputs={},
     parameters={
         'version': Str % Choices(
-                    ['273', '272', '271', '270',
+                    ['274', '273', '272', '271', '270',
                      '269', '268', '267', '266', '265']),
         'unspecified_species': Bool,
         },

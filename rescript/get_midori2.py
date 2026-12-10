@@ -18,6 +18,7 @@ from q2_types.feature_data import (DNASequencesDirectoryFormat,
 
 
 VER_ID_DICT = {
+               '274': '24122066',
                '273': '22685701',
                '272': '23112349',
                '271': '23110935',
@@ -30,7 +31,7 @@ VER_ID_DICT = {
                }
 
 
-def _assemble_midori2_url(version='273',
+def _assemble_midori2_url(version='274',
                           unspecified_species=False,
                           ):
     print('\nBuilding URL ...\n')
@@ -95,7 +96,7 @@ def _retrieve_data_from_midori2(url):
 
 
 def get_midori2_data(
-    version: str = '273',
+    version: str = '274',
     unspecified_species: bool = False,
         ) -> (DNASequencesDirectoryFormat,
               HeaderlessTSVTaxonomyDirectoryFormat):

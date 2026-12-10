@@ -10,10 +10,10 @@ import qiime2
 import importlib
 from qiime2.plugin.testing import TestPluginBase
 from qiime2.plugins import rescript
-from rachis.core.exceptions import RachisWarning
 from rescript.get_data import (_assemble_silva_data_urls,
-                               _retrieve_data_from_silva, get_silva_data)
+                               _retrieve_data_from_silva)
 from rescript.plugin_setup import _SILVA_VERSIONS, _SILVA_TARGETS
+from q2_types.feature_data import RNAFASTAFormat, AlignedRNAFASTAFormat
 from urllib.request import urlopen
 from urllib.error import HTTPError
 from unittest.mock import patch
@@ -80,9 +80,16 @@ class TestGetSILVA(TestPluginBase):
             tm2 = qiime2.Artifact.import_data(
                 'FeatureData[SILVATaxidMap]',
                 self.get_data_path('taxmap_test_match_tree.txt'))
+            unaln = qiime2.Artifact.import_data(
+                'FeatureData[RNASequence]', RNAFASTAFormat())
+            aln = qiime2.Artifact.import_data(
+                'FeatureData[AlignedRNASequence]', AlignedRNAFASTAFormat())
+
             fake_dict = {'taxonomy tree': tt,
                          'taxonomy map': tm2,
-                         'taxonomy ranks': tr}
+                         'taxonomy ranks': tr,
+                         'sequences': unaln,
+                         'aligned sequences': aln}
             return fake_dict
         # default
         with patch('rescript.get_data._retrieve_data_from_silva',
@@ -97,20 +104,3 @@ class TestGetSILVA(TestPluginBase):
                 version='132', target='SSURef_NR99', ranks=['genus', 'phylum'],
                 seq_format='none')
             self.assertTrue(True)
-
-    # TODO(2027.1): Remove deprecated `download_sequences` tests below.
-    def test_get_silva_data_warns_when_download_sequences_is_used(self):
-        with self.assertWarns(RachisWarning):
-            with self.assertRaisesRegex(
-                    ValueError,
-                    "`download_sequences=False` requires `seq_format='none'`"):
-                get_silva_data(
-                    None, download_sequences=False, seq_format='unaligned')
-
-    def test_get_silva_data_rejects_conflicting_sequence_options(self):
-        with self.assertRaisesRegex(
-                ValueError,
-                "`download_sequences=False` requires `seq_format='none'`"):
-            rescript.actions.get_silva_data(
-                version='132', target='SSURef_NR99',
-                download_sequences=False, seq_format='unaligned')
