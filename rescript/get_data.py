@@ -26,7 +26,7 @@ def get_silva_data(ctx: IContext,
                    include_organism_name_labels: bool = False,
                    rank_propagation: bool = True,
                    ranks: list = None,
-                   seq_format: CaptureHolder[str] = None,
+                   seq_format: str = 'unaligned',
                    ) -> tuple[qiime2.Artifact,
                               qiime2.Artifact,
                               qiime2.Artifact]:
