@@ -18,6 +18,7 @@ from q2_types.feature_data import (DNASequencesDirectoryFormat,
 
 
 VER_ID_DICT = {
+               '274': '24122066',
                '273': '22685701',
                '272': '23112349',
                '271': '23110935',

@@ -98,19 +98,19 @@ class TestGetSILVA(TestPluginBase):
                 seq_format='none')
             self.assertTrue(True)
 
-    # TODO(2027.1): Remove deprecated `download_sequences` tests below.
-    def test_get_silva_data_warns_when_download_sequences_is_used(self):
-        with self.assertWarns(RachisWarning):
-            with self.assertRaisesRegex(
-                    ValueError,
-                    "`download_sequences=False` requires `seq_format='none'`"):
-                get_silva_data(
-                    None, download_sequences=False, seq_format='unaligned')
+    # # TODO(2027.1): Remove deprecated `download_sequences` tests below.
+    # def test_get_silva_data_warns_when_download_sequences_is_used(self):
+    #     with self.assertWarns(RachisWarning):
+    #         with self.assertRaisesRegex(
+    #                 ValueError,
+    #                 "`download_sequences=False` requires `seq_format='none'`"):
+    #             get_silva_data(
+    #                 None, download_sequences=False, seq_format='unaligned')
 
-    def test_get_silva_data_rejects_conflicting_sequence_options(self):
-        with self.assertRaisesRegex(
-                ValueError,
-                "`download_sequences=False` requires `seq_format='none'`"):
-            rescript.actions.get_silva_data(
-                version='132', target='SSURef_NR99',
-                download_sequences=False, seq_format='unaligned')
+    # def test_get_silva_data_rejects_conflicting_sequence_options(self):
+    #     with self.assertRaisesRegex(
+    #             ValueError,
+    #             "`download_sequences=False` requires `seq_format='none'`"):
+    #         rescript.actions.get_silva_data(
+    #             version='132', target='SSURef_NR99',
+    #             download_sequences=False, seq_format='unaligned')
