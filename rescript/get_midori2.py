@@ -96,7 +96,7 @@ def _retrieve_data_from_midori2(url):
 
 
 def get_midori2_data(
-    version: str = '273',
+    version: str = '274',
     unspecified_species: bool = False,
         ) -> (DNASequencesDirectoryFormat,
               HeaderlessTSVTaxonomyDirectoryFormat):
