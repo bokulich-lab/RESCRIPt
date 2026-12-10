@@ -10,9 +10,8 @@ import qiime2
 import importlib
 from qiime2.plugin.testing import TestPluginBase
 from qiime2.plugins import rescript
-from rachis.core.exceptions import RachisWarning
 from rescript.get_data import (_assemble_silva_data_urls,
-                               _retrieve_data_from_silva, get_silva_data)
+                               _retrieve_data_from_silva)
 from rescript.plugin_setup import _SILVA_VERSIONS, _SILVA_TARGETS
 from urllib.request import urlopen
 from urllib.error import HTTPError
