@@ -17,7 +17,7 @@ import qiime2
 from urllib.request import urlretrieve
 from urllib.error import HTTPError
 from q2_types.feature_data import RNAFASTAFormat, AlignedRNAFASTAFormat
-from qiime2.plugin import CaptureHolder, IContext
+from qiime2.plugin import IContext
 
 
 def get_silva_data(ctx: IContext,
